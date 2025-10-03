@@ -45,6 +45,60 @@ body {
     line-height: 1.1;
 }
 
+/* Gradient text for the main title */
+.main-title.gradient {
+    background: linear-gradient(90deg, #60a5fa 0%, #8b5cf6 50%, #fb7185 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Hero layout and image */
+.hero {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    max-width: 1000px;
+    width: 100%;
+    padding: 24px;
+    box-sizing: border-box;
+}
+.hero-image {
+    width: 320px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.02);
+    flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,0.04);
+}
+.hero-content {
+    text-align: left;
+    max-width: 640px;
+    position: relative;
+}
+
+/* Subtle frosted panel behind hero content */
+.hero-content::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: -8px;
+    right: 0;
+    bottom: -8px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius: 12px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.35);
+    z-index: -1;
+}
+
+/* Gradient background variation for entire page when desired */
+.container.gradient-bg {
+    background: linear-gradient(180deg, rgba(24,31,54,0.7), rgba(9,10,20,0.6));
+    padding: 40px 20px;
+    border-radius: 16px;
+}
+
 .description {
     color: #cbd5e1;
     font-size: 1.08rem;
@@ -67,4 +121,20 @@ body {
 }
 .get-started:hover {
     background: #4f46e5;
+}
+
+/* Responsive: stack hero on small screens */
+@media (max-width: 720px) {
+    .hero {
+        flex-direction: column;
+        align-items: center;
+    }
+    .hero-image {
+        width: 100%;
+        max-width: 420px;
+        height: auto;
+    }
+    .hero-content {
+        text-align: center;
+    }
 }
